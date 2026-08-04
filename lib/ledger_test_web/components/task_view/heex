@@ -1,0 +1,74 @@
+<div id="task-view" class="flex h-[calc(100vh-4rem)]">
+  <!-- Left panel - task list -->
+  <div class="flex-1 flex flex-col min-w-0 border-r border-base-border bg-surface">
+    <!-- Header -->
+    <div class="px-6 py-5 border-b border-base-border flex items-center justify-between">
+      <div class="flex items-baseline gap-14">
+        <h1 class="text-17px font-600 text-base-content">
+          Today
+        </h1>
+        <span class="mono text-12px text-base-faint">Wed, 30 Jul 2026</span>
+      </div>
+      <div class="flex items-center gap-16">
+        <span class="mono text-12px text-accent"><%= @open_count %> open</span>
+        <span class="mono text-12px text-base-faint"><%= @done_count %> done</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="px-6 py-4 flex items-center gap-6 border-b border-base-border overflow-x-auto">
+      <a href="#" class="text-accent font-500 text-12px border-b-2 border-accent pb-4">
+        Today
+      </a>
+      <a href="#" class="text-base-muted font-400 text-12px hover:text-base-content transition-colors pb-4">
+        Week
+      </a>
+      <a href="#" class="text-base-muted font-400 text-12px hover:text-base-content transition-colors pb-4">
+        Backlog
+      </a>
+      <a href="#" class="text-base-muted font-400 text-12px hover:text-base-content transition-colors pb-4">
+        Done
+      </a>
+    </div>
+
+    <!-- Task list -->
+    <div class="flex-1 overflow-y-auto">
+      <%= for task <- @tasks do %>
+        <.task_row task={task} selected={@selected_task_id == task.id} phx-click="select_task" phx-value-id={task.id} />
+      <% end %>
+    </div>
+
+    <!-- Quick add -->
+    <div class="px-6 py-5 border-t border-base-border flex items-center gap-10">
+      <span class="mono text-13px text-base-faint">›</span>
+      <span class="text-12.5px text-base-faint italic">Type to add — "fix deploy fri 14:00 p2 #infra"</span>
+      <div class="flex-1"></div>
+      <span class="mono text-10.5px text-base-border">enter add</span>
+    </div>
+  </div>
+
+  <!-- Right panel - task detail -->
+  <div class="w-1/2 min-w-[400px] flex flex-col">
+    <%= if @selected_task do %>
+      <.task_detail task={@selected_task} />
+    <% else %>
+      <div class="flex-1 flex items-center justify-center bg-surface">
+        <div class="text-center">
+          <div class="w-48 h-48 mx-auto mb-6 opacity-20">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="text-base-faint text-12.5px">Select a task to view details</p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- FAB for quick task creation -->
+<div class="fixed bottom-6 right-6 z-50">
+  <button class="bg-accent text-accent-fg w-48 h-48 rounded-full shadow-lg hover:bg-accent-hover hover:scale-110 transition-all flex items-center justify-center">
+    <.icon name="hero-plus" class="w-24 h-24" />
+  </button>
+</div>

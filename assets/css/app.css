@@ -1,0 +1,340 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@import "phoenix-colocated/ledger_test/colocated.css";
+@source "../css";
+@source "../js";
+@source "../../lib/ledger_test_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/ledger_test/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. */
+@plugin "daisyui/packages/bundle/daisyui" {
+  themes: false;
+}
+
+/* daisyUI theme plugin.
+  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
+  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(30.33% 0.016 252.42);
+  --color-base-200: oklch(25.26% 0.014 253.1);
+  --color-base-300: oklch(20.15% 0.012 254.09);
+  --color-base-content: oklch(97.807% 0.029 256.847);
+  --color-primary: oklch(58% 0.233 277.117);
+  --color-primary-content: oklch(96% 0.018 272.314);
+  --color-secondary: oklch(58% 0.233 277.117);
+  --color-secondary-content: oklch(96% 0.018 272.314);
+  --color-accent: oklch(60% 0.25 292.717);
+  --color-accent-content: oklch(96% 0.016 293.756);
+  --color-neutral: oklch(37% 0.044 257.287);
+  --color-neutral-content: oklch(98% 0.003 247.858);
+  --color-info: oklch(58% 0.158 241.966);
+  --color-info-content: oklch(97% 0.013 236.62);
+  --color-success: oklch(60% 0.118 184.704);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(66% 0.179 58.318);
+  --color-warning-content: oklch(98% 0.022 95.277);
+  --color-error: oklch(58% 0.253 17.585);
+  --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(98% 0 0);
+  --color-base-200: oklch(96% 0.001 286.375);
+  --color-base-300: oklch(92% 0.004 286.32);
+  --color-base-content: oklch(21% 0.006 285.885);
+  --color-primary: oklch(70% 0.213 47.604);
+  --color-primary-content: oklch(98% 0.016 73.684);
+  --color-secondary: oklch(55% 0.027 264.364);
+  --color-secondary-content: oklch(98% 0.002 247.839);
+  --color-accent: oklch(0% 0 0);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(44% 0.017 285.786);
+  --color-neutral-content: oklch(98% 0 0);
+  --color-info: oklch(62% 0.214 259.815);
+  --color-info-content: oklch(97% 0.014 254.604);
+  --color-success: oklch(70% 0.14 182.503);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(66% 0.179 58.318);
+  --color-warning-content: oklch(98% 0.022 95.277);
+  --color-error: oklch(58% 0.253 17.585);
+  --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* Ledger design system tokens - dark (default) - Obsidian-inspired */
+:root {
+  --bg:            #191919;
+  --surface:       #1e1e1e;
+  --surface-raised:#252525;
+  --border:        #2a2a2a;
+  --border-strong: #353535;
+  --text:          #dcddde;
+  --text-muted:    #7e8289;
+  --text-faint:    #5c5f66;
+  --accent:        #e3b35f;
+  --accent-fg:     #191919;
+  --danger:        #d15656;
+  --success:       #5cb85c;
+  --p3:            #7a7e85;
+  --dot-none:      #353535;
+}
+
+/* Tailwind custom colors for dark theme */
+@theme {
+  --color-bg: #101116;
+  --color-surface: #17181d;
+  --color-surface-raised: #1b1c22;
+  --color-base-border: #262830;
+  --color-border-strong: #3a3c46;
+  --color-base-content: #ecedf0;
+  --color-base-muted: #90919a;
+  --color-base-faint: #6d6f7a;
+  --color-accent: #e3b35f;
+  --color-accent-fg: #17181d;
+  --color-danger: #d97a7a;
+  --color-success: #7da88f;
+  --color-p3: #8a8ca0;
+  --color-dot-none: #3a3c46;
+}
+
+/* Ledger light theme - warmer grays */
+[data-theme="light"] {
+  --bg:            #ffffff;
+  --surface:       #fafafa;
+  --surface-raised:#f2f2f2;
+  --border:        #e5e5e5;
+  --border-strong: #d0d0d0;
+  --text:          #2c2c2c;
+  --text-muted:    #6e6e6e;
+  --text-faint:    #8a8a8a;
+  --accent:        #b0801f;
+  --accent-fg:     #ffffff;
+  --danger:        #c05555;
+  --success:       #4f7d63;
+  --p3:            #73758a;
+  --dot-none:      #d0d0d0;
+}
+
+[data-theme="light"] @theme {
+  --color-bg: #f7f6f3;
+  --color-surface: #f4f3f0;
+  --color-surface-raised: #edece8;
+  --color-base-border: #dddcd8;
+  --color-border-strong: #c9c8c3;
+  --color-base-content: #26272b;
+  --color-base-muted: #6f7075;
+  --color-base-faint: #8a8a85;
+  --color-accent: #b0801f;
+  --color-accent-fg: #ffffff;
+  --color-danger: #c05555;
+  --color-success: #4f7d63;
+  --color-p3: #73758a;
+  --color-dot-none: #c9c8c3;
+}
+
+/* Custom utilities for Ledger design system */
+.mono { font-family: 'JetBrains Mono', monospace; font-weight: 400; }
+.mono-500 { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.font-400 { font-weight: 400; }
+.font-500 { font-weight: 500; }
+.font-600 { font-weight: 600; }
+.text-10px { font-size: 10px; }
+.text-10.5px { font-size: 10.5px; }
+.text-11px { font-size: 11px; }
+.text-12px { font-size: 12px; }
+.text-12.5px { font-size: 12.5px; }
+.text-13px { font-size: 13px; }
+.text-13.5px { font-size: 13.5px; }
+.text-14px { font-size: 14px; }
+.text-17px { font-size: 17px; }
+.text-19px { font-size: 19px; }
+.text-600 { font-size: 60px; }
+.w-4px { width: 4px; }
+.w-8px { width: 8px; }
+.w-14px { width: 14px; }
+.w-15px { width: 15px; }
+.w-16px { width: 16px; }
+.w-18px { width: 18px; }
+.w-24px { width: 24px; }
+.w-48px { width: 48px; }
+.w-52px { width: 52px; }
+.w-88vw { width: 88vw; }
+.h-4px { height: 4px; }
+.h-8px { height: 8px; }
+.h-14px { height: 14px; }
+.h-15px { height: 15px; }
+.h-16px { height: 16px; }
+.h-18px { height: 18px; }
+.h-24px { height: 24px; }
+.h-26px { height: 26px; }
+.h-48px { height: 48px; }
+.h-52px { height: 52px; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.mr-4 { margin-right: 4px; }
+.ml-2 { margin-left: 8px; }
+.ml-4 { margin-left: 4px; }
+.my-1 { margin-top: 1px; margin-bottom: 1px; }
+.my-1\.5 { margin-top: 1.5px; margin-bottom: 1.5px; }
+.my-2 { margin-top: 2px; margin-bottom: 2px; }
+.mt-px { margin-top: 1px; }
+.-mt-px { margin-top: -1px; }
+.mb-0 { margin-bottom: 0; }
+.p-0 { padding: 0; }
+.p-1 { padding: 1px; }
+.p-1\.5 { padding: 1.5px; }
+.p-3 { padding: 3px; }
+.p-4 { padding: 4px; }
+.p-5 { padding: 5px; }
+.p-6 { padding: 6px; }
+.p-8 { padding: 8px; }
+.p-12 { padding: 12px; }
+.p-14 { padding: 14px; }
+.p-20 { padding: 20px; }
+.px-0 { padding-left: 0; padding-right: 0; }
+.px-1 { padding-left: 1px; padding-right: 1px; }
+.px-1\.5 { padding-left: 1.5px; padding-right: 1.5px; }
+.px-3 { padding-left: 3px; padding-right: 3px; }
+.px-4 { padding-left: 4px; padding-right: 4px; }
+.px-5 { padding-left: 5px; padding-right: 5px; }
+.px-6 { padding-left: 6px; padding-right: 6px; }
+.px-8 { padding-left: 8px; padding-right: 8px; }
+.px-12 { padding-left: 12px; padding-right: 12px; }
+.px-14 { padding-left: 14px; padding-right: 14px; }
+.px-20 { padding-left: 20px; padding-right: 20px; }
+.py-0 { padding-top: 0; padding-bottom: 0; }
+.py-1 { padding-top: 1px; padding-bottom: 1px; }
+.py-1\.5 { padding-top: 1.5px; padding-bottom: 1.5px; }
+.py-3 { padding-top: 3px; padding-bottom: 3px; }
+.py-4 { padding-top: 4px; padding-bottom: 4px; }
+.py-5 { padding-top: 5px; padding-bottom: 5px; }
+.py-6 { padding-top: 6px; padding-bottom: 6px; }
+.py-8 { padding-top: 8px; padding-bottom: 8px; }
+.py-10 { padding-top: 10px; padding-bottom: 10px; }
+.py-12 { padding-top: 12px; padding-bottom: 12px; }
+.py-14 { padding-top: 14px; padding-bottom: 14px; }
+.py-20 { padding-top: 20px; padding-bottom: 20px; }
+.rounded-2px { border-radius: 2px; }
+.rounded-3px { border-radius: 3px; }
+.rounded-4px { border-radius: 4px; }
+.rounded-5px { border-radius: 5px; }
+.rounded-14px { border-radius: 14px; }
+.rounded-full { border-radius: 9999px; }
+.rounded-tl-14px { border-top-left-radius: 14px; }
+.rounded-tr-14px { border-top-right-radius: 14px; }
+.border-1px { border-width: 1px; }
+.border-1\.5px { border-width: 1.5px; }
+.border-none { border: none; }
+.gap-2 { gap: 2px; }
+.gap-3 { gap: 3px; }
+.gap-4 { gap: 4px; }
+.gap-6 { gap: 6px; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-14 { gap: 14px; }
+.gap-20 { gap: 20px; }
+.grid-18px-52px-1fr-auto-auto { grid-template-rows: 18px 52px 1fr auto auto; }
+.h-line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.max-w-720px { max-width: 720px; }
+.max-w-none { max-width: none; }
+.min-w-0 { min-width: 0; }
+.min-w-\[400px\] { min-width: 400px; }
+.min-w-\[88vw\] { min-width: 88vw; }
+.min-w-\[380px\] { min-width: 380px; }
+.w-max { width: max-content; }
+.w-fit { width: fit-content; }
+.scroll-snap-x { scroll-snap-type: x mandatory; }
+.flex-1 { flex: 1; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.overflow-hidden { overflow: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+.overflow-x-auto { overflow-x: auto; }
+.whitespace-nowrap { white-space: nowrap; }
+.whitespace-pre-wrap { white-space: pre-wrap; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.uppercase { text-transform: uppercase; }
+.italic { font-style: italic; }
+.text-decoration-line-through { text-decoration: line-through; }
+.bg-bg { background-color: var(--bg); }
+.bg-surface { background-color: var(--surface); }
+.bg-surface-raised { background-color: var(--surface-raised); }
+.border-base-border { border-color: var(--border); }
+.border-base-content { border-color: var(--text); }
+.border-base-faint { border-color: var(--text-faint); }
+.border-base-muted { border-color: var(--text-muted); }
+.text-base-content { color: var(--text); }
+.text-base-muted { color: var(--text-muted); }
+.text-base-faint { color: var(--text-faint); }
+.text-accent { color: var(--accent); }
+.text-danger { color: var(--danger); }
+.text-success { color: var(--success); }
+.text-p3 { color: var(--p3); }
+.text-dot-none { color: var(--dot-none); }
+.text-accent-fg { color: var(--accent-fg); }
+.bg-accent { background-color: var(--accent); }
+.bg-danger { background-color: var(--danger); }
+.bg-success { background-color: var(--success); }
+.bg-p3 { background-color: var(--p3); }
+.bg-dot-none { background-color: var(--dot-none); }
+.bg-accent-fg { background-color: var(--accent-fg); }
+.hover\:text-accent:hover { color: var(--accent); }
+.hover\:text-accent-light:hover { color: #edc987; }
+.hover\:bg-surface-raised:hover { background-color: var(--surface-raised); }
+.hover\:border-base-faint:hover { border-color: var(--text-faint); }
+.focus\:ring-1:focus { outline: 1px solid var(--accent); outline-offset: 2px; }
+.focus\:outline-none:focus { outline: none; }
+.transition-all { transition: all 120ms ease-out; }
+.transition-colors { transition: color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out; }
+.animate-slide-up { animation: slideUp 240ms ease-out; }
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
