@@ -26,26 +26,26 @@
   default: false;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: oklch(30.33% 0.016 252.42);
-  --color-base-200: oklch(25.26% 0.014 253.1);
-  --color-base-300: oklch(20.15% 0.012 254.09);
-  --color-base-content: oklch(97.807% 0.029 256.847);
-  --color-primary: oklch(58% 0.233 277.117);
-  --color-primary-content: oklch(96% 0.018 272.314);
-  --color-secondary: oklch(58% 0.233 277.117);
-  --color-secondary-content: oklch(96% 0.018 272.314);
-  --color-accent: oklch(60% 0.25 292.717);
-  --color-accent-content: oklch(96% 0.016 293.756);
-  --color-neutral: oklch(37% 0.044 257.287);
-  --color-neutral-content: oklch(98% 0.003 247.858);
-  --color-info: oklch(58% 0.158 241.966);
-  --color-info-content: oklch(97% 0.013 236.62);
-  --color-success: oklch(60% 0.118 184.704);
-  --color-success-content: oklch(98% 0.014 180.72);
-  --color-warning: oklch(66% 0.179 58.318);
-  --color-warning-content: oklch(98% 0.022 95.277);
-  --color-error: oklch(58% 0.253 17.585);
-  --color-error-content: oklch(96% 0.015 12.422);
+  --color-base-100: oklch(15% 0.025 145);
+  --color-base-200: oklch(12% 0.02 145);
+  --color-base-300: oklch(10% 0.015 145);
+  --color-base-content: oklch(85% 0.15 145);
+  --color-primary: oklch(75% 0.35 145);
+  --color-primary-content: oklch(10% 0.01 145);
+  --color-secondary: oklch(65% 0.25 145);
+  --color-secondary-content: oklch(10% 0.01 145);
+  --color-accent: oklch(70% 0.30 145);
+  --color-accent-content: oklch(10% 0.01 145);
+  --color-neutral: oklch(20% 0.02 145);
+  --color-neutral-content: oklch(80% 0.12 145);
+  --color-info: oklch(65% 0.2 145);
+  --color-info-content: oklch(10% 0.01 145);
+  --color-success: oklch(70% 0.25 145);
+  --color-success-content: oklch(10% 0.01 145);
+  --color-warning: oklch(70% 0.25 100);
+  --color-warning-content: oklch(10% 0.01 100);
+  --color-error: oklch(60% 0.25 20);
+  --color-error-content: oklch(95% 0.01 20);
   --radius-selector: 0.25rem;
   --radius-field: 0.25rem;
   --radius-box: 0.5rem;
@@ -102,40 +102,40 @@
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
-/* Ledger design system tokens - dark (default) - Obsidian-inspired */
+/* Ledger design system tokens - dark (default) - Retro Green Phosphor Terminal */
 :root {
-  --bg:            #191919;
-  --surface:       #1e1e1e;
-  --surface-raised:#252525;
-  --border:        #2a2a2a;
-  --border-strong: #353535;
-  --text:          #dcddde;
-  --text-muted:    #7e8289;
-  --text-faint:    #5c5f66;
-  --accent:        #e3b35f;
-  --accent-fg:     #191919;
-  --danger:        #d15656;
-  --success:       #5cb85c;
-  --p3:            #7a7e85;
-  --dot-none:      #353535;
+  --bg:            #0a0f0a;
+  --surface:       #0c120c;
+  --surface-raised:#0f1a0f;
+  --border:        #1a3a1a;
+  --border-strong: #2a5a2a;
+  --text:          #33ff33;
+  --text-muted:    #28c228;
+  --text-faint:    #1a8a1a;
+  --accent:        #44ff44;
+  --accent-fg:     #0a0f0a;
+  --danger:        #ff4444;
+  --success:       #66ff66;
+  --p3:            #22aa22;
+  --dot-none:      #1a3a1a;
 }
 
 /* Tailwind custom colors for dark theme */
 @theme {
-  --color-bg: #101116;
-  --color-surface: #17181d;
-  --color-surface-raised: #1b1c22;
-  --color-base-border: #262830;
-  --color-border-strong: #3a3c46;
-  --color-base-content: #ecedf0;
-  --color-base-muted: #90919a;
-  --color-base-faint: #6d6f7a;
-  --color-accent: #e3b35f;
-  --color-accent-fg: #17181d;
-  --color-danger: #d97a7a;
-  --color-success: #7da88f;
-  --color-p3: #8a8ca0;
-  --color-dot-none: #3a3c46;
+  --color-bg: #0a0f0a;
+  --color-surface: #0c120c;
+  --color-surface-raised: #0f1a0f;
+  --color-base-border: #1a3a1a;
+  --color-border-strong: #2a5a2a;
+  --color-base-content: #33ff33;
+  --color-base-muted: #28c228;
+  --color-base-faint: #1a8a1a;
+  --color-accent: #44ff44;
+  --color-accent-fg: #0a0f0a;
+  --color-danger: #ff4444;
+  --color-success: #66ff66;
+  --color-p3: #22aa22;
+  --color-dot-none: #1a3a1a;
 }
 
 /* Ledger light theme - warmer grays */
@@ -326,7 +326,7 @@
 .bg-dot-none { background-color: var(--dot-none); }
 .bg-accent-fg { background-color: var(--accent-fg); }
 .hover\:text-accent:hover { color: var(--accent); }
-.hover\:text-accent-light:hover { color: #edc987; }
+.hover\:text-accent-light:hover { color: #66ff66; }
 .hover\:bg-surface-raised:hover { background-color: var(--surface-raised); }
 .hover\:border-base-faint:hover { border-color: var(--text-faint); }
 .focus\:ring-1:focus { outline: 1px solid var(--accent); outline-offset: 2px; }

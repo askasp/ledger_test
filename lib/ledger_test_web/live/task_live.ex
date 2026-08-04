@@ -447,8 +447,7 @@ defmodule LedgerTestWeb.TaskLive do
         </div>
 
         <!-- Editor content -->
-        <div id="editor-content" class="flex-1 overflow-y-auto px-12 pt-0"
-             phx-hook=".EditorToolbar">
+        <div id="editor-content" class="flex-1 overflow-y-auto px-12 pt-0" phx-hook=".EditorToolbar">
           <!-- Formatting toolbar (auto-hide on Obsidian) -->
           <div class="sticky top-0 bg-bg z-10 flex items-center gap-4 mb-20 py-4 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
             <button class="mono text-11px text-base-muted px-3 py-2 rounded-2px hover:bg-surface-raised hover:text-base-content transition-colors">
@@ -473,10 +472,12 @@ defmodule LedgerTestWeb.TaskLive do
 
           <!-- Task title field (no border, looks like Obsidian) -->
           <div class="mb-16">
-            <div class="font-500 text-19px text-base-content min-h-[28px] outline-none bg-transparent border-none"
-                 contenteditable="true"
-                 spellcheck="false"
-                 data-phx-target="title">
+            <div
+              class="font-500 text-19px text-base-content min-h-[28px] outline-none bg-transparent border-none"
+              contenteditable="true"
+              spellcheck="false"
+              data-phx-target="title"
+            >
               <%= if @selected_task do %>
                 {@selected_task.title}
               <% else %>
