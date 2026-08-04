@@ -279,21 +279,24 @@ defmodule LedgerTestWeb.TaskLive do
               fri 31 jul · by assignee
             </span>
           </div>
-          <div class="flex gap-8">
-            <%= for user <- @users do %>
-              <div class="flex items-center gap-3 px-6 py-4 rounded-full border-1px border-base-border">
-                <div
-                  class="w-16px h-16px rounded-full flex items-center justify-center text-10px font-500"
-                  style={user.avatar_style}
-                >
-                  {user.initials}
+          <div class="flex items-center gap-12">
+            <Layouts.theme_toggle />
+            <div class="flex gap-8">
+              <%= for user <- @users do %>
+                <div class="flex items-center gap-3 px-6 py-4 rounded-full border-1px border-base-border">
+                  <div
+                    class="w-16px h-16px rounded-full flex items-center justify-center text-10px font-500"
+                    style={user.avatar_style}
+                  >
+                    {user.initials}
+                  </div>
+                  <span class="text-13.5px font-500 text-base-content">{user.name}</span>
+                  <%= if user.agent do %>
+                    <span class="text-10.5px mono text-accent border-1px border-accent px-2 py-1 rounded-3px">AGENT</span>
+                  <% end %>
                 </div>
-                <span class="text-13.5px font-500 text-base-content">{user.name}</span>
-                <%= if user.agent do %>
-                  <span class="text-10.5px mono text-accent border-1px border-accent px-2 py-1 rounded-3px">AGENT</span>
-                <% end %>
-              </div>
-            <% end %>
+              <% end %>
+            </div>
           </div>
         </div>
 
@@ -447,8 +450,7 @@ defmodule LedgerTestWeb.TaskLive do
         </div>
 
         <!-- Editor content -->
-        <div id="editor-content" class="flex-1 overflow-y-auto px-12 pt-0"
-             phx-hook=".EditorToolbar">
+        <div id="editor-content" class="flex-1 overflow-y-auto px-12 pt-0" phx-hook=".EditorToolbar">
           <!-- Formatting toolbar (auto-hide on Obsidian) -->
           <div class="sticky top-0 bg-bg z-10 flex items-center gap-4 mb-20 py-4 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
             <button class="mono text-11px text-base-muted px-3 py-2 rounded-2px hover:bg-surface-raised hover:text-base-content transition-colors">
@@ -473,10 +475,12 @@ defmodule LedgerTestWeb.TaskLive do
 
           <!-- Task title field (no border, looks like Obsidian) -->
           <div class="mb-16">
-            <div class="font-500 text-19px text-base-content min-h-[28px] outline-none bg-transparent border-none"
-                 contenteditable="true"
-                 spellcheck="false"
-                 data-phx-target="title">
+            <div
+              class="font-500 text-19px text-base-content min-h-[28px] outline-none bg-transparent border-none"
+              contenteditable="true"
+              spellcheck="false"
+              data-phx-target="title"
+            >
               <%= if @selected_task do %>
                 {@selected_task.title}
               <% else %>

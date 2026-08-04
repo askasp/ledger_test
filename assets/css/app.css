@@ -91,6 +91,42 @@
   --noise: 0;
 }
 
+/* Retro (amber CRT terminal) daisyUI theme */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "retro";
+  default: false;
+  prefersdark: false;
+  color-scheme: "dark";
+  --color-base-100: oklch(18% 0.04 85);
+  --color-base-200: oklch(15% 0.03 85);
+  --color-base-300: oklch(12% 0.03 85);
+  --color-base-content: oklch(75% 0.15 80);
+  --color-primary: oklch(70% 0.18 78);
+  --color-primary-content: oklch(18% 0.04 85);
+  --color-secondary: oklch(65% 0.2 145);
+  --color-secondary-content: oklch(18% 0.04 85);
+  --color-accent: oklch(72% 0.18 75);
+  --color-accent-content: oklch(18% 0.04 85);
+  --color-neutral: oklch(25% 0.05 80);
+  --color-neutral-content: oklch(75% 0.15 80);
+  --color-info: oklch(70% 0.18 200);
+  --color-info-content: oklch(18% 0.04 85);
+  --color-success: oklch(68% 0.18 145);
+  --color-success-content: oklch(18% 0.04 85);
+  --color-warning: oklch(72% 0.19 72);
+  --color-warning-content: oklch(18% 0.04 85);
+  --color-error: oklch(60% 0.22 25);
+  --color-error-content: oklch(18% 0.04 85);
+  --radius-selector: 0;
+  --radius-field: 0;
+  --radius-box: 0;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 /* Add variants based on LiveView classes */
 @custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
 @custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
@@ -171,6 +207,41 @@
   --color-success: #4f7d63;
   --color-p3: #73758a;
   --color-dot-none: #c9c8c3;
+}
+
+/* Ledger retro theme - amber CRT terminal */
+[data-theme="retro"] {
+  --bg:            #0c140c;
+  --surface:       #111c11;
+  --surface-raised:#172417;
+  --border:        #1e301e;
+  --border-strong: #2a4a2a;
+  --text:          #c8dcc0;
+  --text-muted:    #7aa870;
+  --text-faint:    #4a8a40;
+  --accent:        #d4a843;
+  --accent-fg:     #0c140c;
+  --danger:        #d45a5a;
+  --success:       #5ab86a;
+  --p3:            #5a7a60;
+  --dot-none:      #2a4a2a;
+}
+
+[data-theme="retro"] @theme {
+  --color-bg: #0c140c;
+  --color-surface: #111c11;
+  --color-surface-raised: #172417;
+  --color-base-border: #1e301e;
+  --color-border-strong: #2a4a2a;
+  --color-base-content: #c8dcc0;
+  --color-base-muted: #7aa870;
+  --color-base-faint: #4a8a40;
+  --color-accent: #d4a843;
+  --color-accent-fg: #0c140c;
+  --color-danger: #d45a5a;
+  --color-success: #5ab86a;
+  --color-p3: #5a7a60;
+  --color-dot-none: #2a4a2a;
 }
 
 /* Custom utilities for Ledger design system */
