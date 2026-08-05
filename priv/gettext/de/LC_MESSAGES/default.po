@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ledger_test 0.1.0\n"
+"PO-Revision-Date: 2026-08-05 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: German\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/ledger_test_web/live/task_live.ex:320
+msgid "Board"
+msgstr "Board"
+
+#: lib/ledger_test_web/live/task_live.ex:322
+msgid "fri 31 jul · by assignee"
+msgstr "fr 31 jul · nach Auftragnehmer"
+
+#: lib/ledger_test_web/live/task_live.ex:358
+msgid "IN PROGRESS"
+msgstr "IN BEARBEITUNG"
+
+#: lib/ledger_test_web/live/task_live.ex:380
+msgid "UP NEXT · BY DUE"
+msgstr "ALS NÄCHSTES · NACH TERMIN"
+
+#: lib/ledger_test_web/live/task_live.ex:412
+msgid "← back"
+msgstr "← zurück"
+
+#: lib/ledger_test_web/live/task_live.ex:420
+msgid "New task"
+msgstr "Neue Aufgabe"
+
+#: lib/ledger_test_web/live/task_live.ex:430
+msgid "✕ close"
+msgstr "✕ schließen"
+
+#: lib/ledger_test_web/live/task_live.ex:442
+msgid "Save"
+msgstr "Speichern"
+
+#: lib/ledger_test_web/live/task_live.ex:442
+msgid "Create"
+msgstr "Erstellen"
+
+#: lib/ledger_test_web/live/task_live.ex:464
+msgid "Untitled"
+msgstr "Ohne Titel"
+
+#: lib/ledger_test_web/live/task_live.ex:502
+msgid "Start writing with markdown, or use the toolbar..."
+msgstr "Schreiben Sie mit Markdown oder verwenden Sie die Symbolleiste..."
+
+#: lib/ledger_test_web/components/layouts.ex:61
+msgid "We can't find the internet"
+msgstr "Wir können kein Internet finden"
+
+#: lib/ledger_test_web/components/layouts.ex:69
+#: lib/ledger_test_web/components/layouts.ex:84
+msgid "Attempting to reconnect"
+msgstr "Versuche wiederzuverbinden"
+
+#: lib/ledger_test_web/components/layouts.ex:75
+msgid "Something went wrong!"
+msgstr "Etwas ist schiefgelaufen!"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:50
+msgid "Phoenix Framework"
+msgstr "Phoenix Framework"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:59
+msgid "Peace of mind from prototype to production."
+msgstr "Gelassenheit vom Prototyp bis zur Produktion."
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:62
+msgid "Build rich, interactive web applications quickly, with less code and fewer moving parts. Join our growing community of developers using Phoenix to craft APIs, HTML5 apps and more, for fun or at scale."
+msgstr "Erstellen Sie schnell reichhaltige, interaktive Webanwendungen mit weniger Code und weniger beweglichen Teilen. Treten Sie unserer wachsenden Gemeinschaft von Entwicklern bei, die Phoenix nutzen, um APIs, HTML5-Apps und mehr zu erstellen - aus Spaß oder im großen Stil."
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:71
+msgid "Guides & Docs"
+msgstr "Anleitungen & Dokumentation"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:91
+msgid "Source Code"
+msgstr "Quellcode"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:108
+msgid "Changelog"
+msgstr "Änderungsprotokoll"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:138
+msgid "Discuss on the Elixir Forum"
+msgstr "Im Elixir Forum diskutieren"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:153
+msgid "Join our Discord server"
+msgstr "Unserem Discord-Server beitreten"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:169
+msgid "Join us on Slack"
+msgstr "Besuchen Sie uns auf Slack"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:184
+msgid "Deploy your application"
+msgstr "Ihre Anwendung bereitstellen"

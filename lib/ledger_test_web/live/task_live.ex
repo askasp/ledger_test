@@ -1,6 +1,53 @@
 defmodule LedgerTestWeb.TaskLive do
   use LedgerTestWeb, :live_view
 
+  @translations %{
+    "de" => %{
+      "board" => "Board",
+      "date_by_assignee" => "fr 31 jul · nach Auftragnehmer",
+      "in_progress" => "IN BEARBEITUNG",
+      "up_next" => "ALS NÄCHSTES · NACH TERMIN",
+      "back" => "← zurück",
+      "new_task" => "Neue Aufgabe",
+      "close" => "✕ schließen",
+      "save" => "Speichern",
+      "create" => "Erstellen",
+      "untitled" => "Ohne Titel",
+      "write_markdown" => "Schreiben Sie mit Markdown oder verwenden Sie die Symbolleiste..."
+    },
+    "fr" => %{
+      "board" => "Tableau",
+      "date_by_assignee" => "ven 31 juil · par attribué",
+      "in_progress" => "EN COURS",
+      "up_next" => "ENSUITE · PAR DATE",
+      "back" => "← retour",
+      "new_task" => "Nouvelle tâche",
+      "close" => "✕ fermer",
+      "save" => "Enregistrer",
+      "create" => "Créer",
+      "untitled" => "Sans titre",
+      "write_markdown" => "Commencez à écrire avec markdown, ou utilisez la barre d'outils..."
+    },
+    "ht" => %{
+      "board" => "Tabel",
+      "date_by_assignee" => "v 31 jiyè · pa atribué",
+      "in_progress" => "AN PROGRES",
+      "up_next" => "APREKI · PAR DAT",
+      "back" => "← tounen",
+      "new_task" => "Tâch enfye",
+      "close" => "✕ fèmen",
+      "save" => "Enrejistre",
+      "create" => "Kreye",
+      "untitled" => "Sans tit",
+      "write_markdown" => "Kòmanse ekri ak markdown, oswa itilize bar outil yo..."
+    }
+  }
+
+  defp t(key) do
+    language = Map.get(@translations, @language, "fr")
+    Map.get(Map.get(@translations, language, %{}), key, key)
+  end
+
   def mount(_params, _session, socket) do
     tasks = generate_mock_tasks()
 
@@ -9,6 +56,7 @@ defmodule LedgerTestWeb.TaskLive do
       |> Phoenix.Component.assign(:tasks, tasks)
       |> Phoenix.Component.assign(:selected_task, nil)
       |> Phoenix.Component.assign(:mobile_editor_open, false)
+      |> Phoenix.Component.assign(:language, "de")
       |> stream(:tasks, tasks)
 
     {:ok, socket}
@@ -266,6 +314,52 @@ defmodule LedgerTestWeb.TaskLive do
     assigns = Phoenix.Component.assign(assigns, :users, users)
 
     ~H"""
+    <div class="absolute top-4 right-20 z-50">
+      <button
+        class="mono text-11px text-base-faint hover:text-base-content transition-colors px-4 py-2 rounded-lg bg-base-200 hover:bg-base-300"
+        phx-click="change_language"
+        phx-click-value="fr"
+      >
+        FR
+      </button>
+      <button
+        class="mono text-11px text-base-faint hover:text-base-content transition-colors px-4 py-2 rounded-lg bg-base-200 hover:bg-base-300 ml-2"
+        phx-click="change_language"
+        phx-click-value="ht"
+      >
+        HT
+      </button>
+      <button
+        class="mono text-11px text-base-faint hover:text-base-content transition-colors px-4 py-2 rounded-lg bg-base-200 hover:bg-base-300 ml-2"
+        phx-click="change_language"
+        phx-click-value="de"
+      >
+        DE
+      </button>
+    </div>
+    <div class="absolute top-4 right-20 z-50">
+      <button
+        class="mono text-11px text-base-faint hover:text-base-content transition-colors px-4 py-2 rounded-lg bg-base-200 hover:bg-base-300"
+        phx-click="change_language"
+        phx-click-value="fr"
+      >
+        FR
+      </button>
+      <button
+        class="mono text-11px text-base-faint hover:text-base-content transition-colors px-4 py-2 rounded-lg bg-base-200 hover:bg-base-300 ml-2"
+        phx-click="change_language"
+        phx-click-value="ht"
+      >
+        HT
+      </button>
+      <button
+        class="mono text-11px text-base-faint hover:text-base-content transition-colors px-4 py-2 rounded-lg bg-base-200 hover:bg-base-300 ml-2"
+        phx-click="change_language"
+        phx-click-value="de"
+      >
+        DE
+      </button>
+    </div>
     <div class="absolute top-4 right-4 z-50">
       <Layouts.theme_toggle />
     </div>
@@ -277,9 +371,9 @@ defmodule LedgerTestWeb.TaskLive do
       ]}>
         <div class="flex items-center justify-between px-20 py-4 border-b border-base-border bg-bg">
           <div class="flex items-baseline gap-20">
-            <h1 class="font-600 text-17px text-base-content">Board</h1>
+            <h1 class="font-600 text-17px text-base-content"><%= t(:board) %></h1>
             <span class="mono text-12px text-base-faint">
-              fri 31 jul · by assignee
+              <%= t(:date_by_assignee) %>
             </span>
           </div>
           <div class="flex gap-8">
@@ -317,7 +411,7 @@ defmodule LedgerTestWeb.TaskLive do
               </div>
 
               <div class="text-accent text-10.5px mono font-500 uppercase tracking-wide mb-8">
-                IN PROGRESS
+                <%= t(:in_progress) %>
               </div>
               <%= for task <- user.in_progress do %>
                 <button
@@ -331,25 +425,25 @@ defmodule LedgerTestWeb.TaskLive do
                   </div>
                   <div class="flex justify-between items-center">
                     <div class="flex items-center gap-2">
-                      <div class={[
-                        "w-4px h-4px rounded-full",
-                        task.priority == :p1 && "bg-danger",
-                        task.priority == :p2 && "bg-accent",
-                        task.priority == :p3 && "bg-p3",
-                        !task.priority && "bg-dot-none"
-                      ]}>
-                      </div>
-                      <span class="mono text-11px text-base-faint">{Enum.join(task.tags, ", ")}</span>
-                    </div>
-                    <span class="mono text-11px text-accent font-500">{task.due_text}</span>
-                  </div>
-                </button>
-              <% end %>
+              <div class={[
+                "w-4px h-4px rounded-full",
+                task.priority == :p1 && "bg-danger",
+                task.priority == :p2 && "bg-accent",
+                task.priority == :p3 && "bg-p3",
+                !task.priority && "bg-dot-none"
+              ]}>
+              </div>
+              <span class="mono text-11px text-base-faint">{Enum.join(task.tags, ", ")}</span>
+            </div>
+            <span class="mono text-11px text-accent font-500">{task.due_text}</span>
+          </div>
+        </button>
+      <% end %>
 
-              <%= if length(user.up_next) > 0 do %>
-                <div class="mono text-10.5px text-base-faint font-500 uppercase tracking-wide mb-8">
-                  UP NEXT · BY DUE
-                </div>
+      <%= if length(user.up_next) > 0 do %>
+        <div class="mono text-10.5px text-base-faint font-500 uppercase tracking-wide mb-8">
+          <%= t(:up_next) %>
+        </div>
                 <div class="flex flex-col gap-4">
                   <%= for task <- user.up_next do %>
                     <button
@@ -403,12 +497,12 @@ defmodule LedgerTestWeb.TaskLive do
               class="mono text-11px text-base-faint hover:text-base-content transition-colors mr-8"
               phx-click="toggle_mobile_menu"
             >
-              ← back
+              <%= t(:back) %>
             </button>
             <%= if @selected_task do %>
               <span class="text-13.5px font-500 text-base-content">{@selected_task.title}</span>
             <% else %>
-              <span class="text-13.5px font-500 text-base-content">New task</span>
+              <span class="text-13.5px font-500 text-base-content"><%= t(:new_task) %></span>
             <% end %>
           </div>
           <div class="flex items-center gap-8">
@@ -417,14 +511,14 @@ defmodule LedgerTestWeb.TaskLive do
                 class="mono text-11px text-base-faint hover:text-base-content transition-colors"
                 phx-click="close_detail"
               >
-                ✕ close
+                <%= t(:close) %>
               </button>
             <% end %>
             <button class="bg-accent text-accent-fg mono text-11px font-500 px-8 py-4 rounded-3px hover:bg-accent-light transition-colors">
               <%= if @selected_task do %>
-                Save
+                <%= t(:save) %>
               <% else %>
-                Create
+                <%= t(:create) %>
               <% end %>
             </button>
           </div>
@@ -432,22 +526,22 @@ defmodule LedgerTestWeb.TaskLive do
 
         <!-- Desktop header -->
         <div class="hidden md:flex items-center justify-end px-20 py-4 border-b border-base-border gap-8">
-          <%= if @selected_task do %>
-            <button
-              class="mono text-11px text-base-faint hover:text-base-content transition-colors"
-              phx-click="close_detail"
-            >
-              ✕ close
-            </button>
-          <% end %>
-          <button class="bg-accent text-accent-fg mono text-11px font-500 px-12 py-5 rounded-3px hover:bg-accent-light transition-colors">
-            <%= if @selected_task do %>
-              Save
-            <% else %>
-              Create
-            <% end %>
-          </button>
-        </div>
+      <%= if @selected_task do %>
+        <button
+          class="mono text-11px text-base-faint hover:text-base-content transition-colors"
+          phx-click="close_detail"
+        >
+          <%= t(:close) %>
+        </button>
+      <% end %>
+      <button class="bg-accent text-accent-fg mono text-11px font-500 px-12 py-5 rounded-3px hover:bg-accent-light transition-colors">
+        <%= if @selected_task do %>
+          <%= t(:save) %>
+        <% else %>
+          <%= t(:create) %>
+        <% end %>
+      </button>
+    </div>
 
         <!-- Editor content -->
         <div id="editor-content" class="flex-1 overflow-y-auto px-12 pt-0" phx-hook=".EditorToolbar">
@@ -483,9 +577,9 @@ defmodule LedgerTestWeb.TaskLive do
             >
               <%= if @selected_task do %>
                 {@selected_task.title}
-              <% else %>
-                <span class="text-base-faint italic">Untitled</span>
-              <% end %>
+                <% else %>
+                  <span class="text-base-faint italic"><%= t(:untitled) %></span>
+                <% end %>
             </div>
             <div class="flex items-center gap-4 mt-6">
               <%= if @selected_task do %>
@@ -505,14 +599,18 @@ defmodule LedgerTestWeb.TaskLive do
           >
             <%= if @selected_task && @selected_task.notes && @selected_task.notes != "" do %>
               {@selected_task.notes}
-            <% else %>
-              <span class="text-base-faint italic">Start writing with markdown, or use the toolbar...</span>
-            <% end %>
+             <% else %>
+               <span class="text-base-faint italic"><%= t(:write_markdown) %></span>
+             <% end %>
           </div>
         </div>
       </div>
     </div>
     """
+  end
+
+  def handle_event("change_language", %{"language" => language}, socket) do
+    {:noreply, assign(socket, :language, language)}
   end
 
   defp generate_mock_tasks do
