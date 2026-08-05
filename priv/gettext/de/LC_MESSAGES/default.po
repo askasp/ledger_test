@@ -1,0 +1,92 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/ledger_test_web/components/core_components.ex:375
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "Aktionen"
+
+#: lib/ledger_test_web/components/layouts.ex:69
+#: lib/ledger_test_web/components/layouts.ex:84
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "Versuche, eine neue Verbindung herzustellen"
+
+#: lib/ledger_test_web/components/layouts.ex:76
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "Etwas ist schiefgelaufen!"
+
+#: lib/ledger_test_web/components/layouts.ex:61
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "Wir können das Internet nicht finden"
+
+#: lib/ledger_test_web/components/core_components.ex:81
+#: lib/ledger_test_web/live/task_live.ex:411
+#: lib/ledger_test_web/live/task_live.ex:440
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "schließen"
+
+#: lib/ledger_test_web/live/task_live.ex:282
+msgid "Board"
+msgstr "Tafel"
+
+#: lib/ledger_test_web/live/task_live.ex:283
+msgid "fri 31 jul · by assignee"
+msgstr "fr 31 jul · nach Zuteiler"
+
+#: lib/ledger_test_web/live/task_live.ex:321
+msgid "IN PROGRESS"
+msgstr "IN BEARBEITUNG"
+
+#: lib/ledger_test_web/live/task_live.ex:351
+msgid "UP NEXT · BY DUE"
+msgstr "ALS NÄCHSTES · NACH FällIGKEIT"
+
+#: lib/ledger_test_web/live/task_live.ex:401
+msgid "back"
+msgstr "zurück"
+
+#: lib/ledger_test_web/live/task_live.ex:424
+msgid "New task"
+msgstr "Neue Aufgabe"
+
+#: lib/ledger_test_web/live/task_live.ex:426
+#: lib/ledger_test_web/live/task_live.ex:449
+#: lib/ledger_test_web/live/task_live.ex:467
+msgid "Save"
+msgstr "Speichern"
+
+#: lib/ledger_test_web/live/task_live.ex:428
+#: lib/ledger_test_web/live/task_live.ex:451
+#: lib/ledger_test_web/live/task_live.ex:469
+msgid "Create"
+msgstr "Erstellen"
+
+#: lib/ledger_test_web/live/task_live.ex:487
+msgid "Untitled"
+msgstr "Ohne Titel"
+
+#: lib/ledger_test_web/live/task_live.ex:509
+msgid "Start writing with markdown, or use the toolbar..."
+msgstr "Schreiben Sie mit Markdown oder verwenden Sie die Symbolleiste..."
+
+#: lib/ledger_test_web/controllers/error_html.ex:24
+msgid "Not Found"
+msgstr "Nicht gefunden"
+
+#: lib/ledger_test_web/controllers/error_html.ex:24
+msgid "Internal Server Error"
+msgstr "Interner Serverfehler"
