@@ -173,6 +173,41 @@
   --color-dot-none: #c9c8c3;
 }
 
+/* Retro theme inspired by 80s/90s terminal and retro computing */
+[data-theme="retro"] {
+  --bg:            #000000;
+  --surface:       #1a1a1a;
+  --surface-raised:#2a2a2a;
+  --border:        #333333;
+  --border-strong: #4d4d4d;
+  --text:          #33ff33;
+  --text-muted:    #1f801f;
+  --text-faint:    #0d400d;
+  --accent:        #ff3333;
+  --accent-fg:     #000000;
+  --danger:        #ff0000;
+  --success:       #33ff33;
+  --p3:            #ffff33;
+  --dot-none:      #4d4d4d;
+}
+
+[data-theme="retro"] @theme {
+  --color-bg: #000000;
+  --color-surface: #1a1a1a;
+  --color-surface-raised: #2a2a2a;
+  --color-base-border: #333333;
+  --color-border-strong: #4d4d4d;
+  --color-base-content: #33ff33;
+  --color-base-muted: #1f801f;
+  --color-base-faint: #0d400d;
+  --color-accent: #ff3333;
+  --color-accent-fg: #000000;
+  --color-danger: #ff0000;
+  --color-success: #33ff33;
+  --color-p3: #ffff33;
+  --color-dot-none: #4d4d4d;
+}
+
 /* Custom utilities for Ledger design system */
 .mono { font-family: 'JetBrains Mono', monospace; font-weight: 400; }
 .mono-500 { font-family: 'JetBrains Mono', monospace; font-weight: 500; }

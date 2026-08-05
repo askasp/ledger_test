@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ledger_test 0.1.0\n"
+"PO-Revision-Date: 2026-08-05 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Haitian Creole\n"
+"Language: ht\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/ledger_test_web/live/task_live.ex:320
+msgid "Board"
+msgstr "Tabel"
+
+#: lib/ledger_test_web/live/task_live.ex:322
+msgid "fri 31 jul · by assignee"
+msgstr "v 31 jiyè · pa atribué"
+
+#: lib/ledger_test_web/live/task_live.ex:358
+msgid "IN PROGRESS"
+msgstr "AN PROGRES"
+
+#: lib/ledger_test_web/live/task_live.ex:380
+msgid "UP NEXT · BY DUE"
+msgstr "APREKI · PAR DAT"
+
+#: lib/ledger_test_web/live/task_live.ex:412
+msgid "← back"
+msgstr "← tounen"
+
+#: lib/ledger_test_web/live/task_live.ex:420
+msgid "New task"
+msgstr "Tâch enfye"
+
+#: lib/ledger_test_web/live/task_live.ex:430
+msgid "✕ close"
+msgstr "✕ fèmen"
+
+#: lib/ledger_test_web/live/task_live.ex:442
+msgid "Save"
+msgstr "Enrejistre"
+
+#: lib/ledger_test_web/live/task_live.ex:442
+msgid "Create"
+msgstr "Kreye"
+
+#: lib/ledger_test_web/live/task_live.ex:464
+msgid "Untitled"
+msgstr "Sans tit"
+
+#: lib/ledger_test_web/live/task_live.ex:502
+msgid "Start writing with markdown, or use the toolbar..."
+msgstr "Kòmanse ekri ak markdown, oswa itilize bar outil yo..."
+
+#: lib/ledger_test_web/components/layouts.ex:61
+msgid "We can't find the internet"
+msgstr "Nou kapab pa jwenn internet la"
+
+#: lib/ledger_test_web/components/layouts.ex:69
+#: lib/ledger_test_web/components/layouts.ex:84
+msgid "Attempting to reconnect"
+msgstr "Tantatif rekonesyon"
+
+#: lib/ledger_test_web/components/layouts.ex:75
+msgid "Something went wrong!"
+msgstr "Yon bagay te mal pase!"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:50
+msgid "Phoenix Framework"
+msgstr "Phoenix Framework"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:59
+msgid "Peace of mind from prototype to production."
+msgstr "Pa le fòs pran pwotòtip pou pwodaksyon."
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:62
+msgid "Build rich, interactive web applications quickly, with less code and fewer moving parts. Join our growing community of developers using Phoenix to craft APIs, HTML5 apps and more, for fun or at scale."
+msgstr "Kreye aplikasyon web rich ak entèaktiv ki vit, ak pi poko kòd ak pi poko paysaj ki deplace. Kousè komounauté nòt ki avanse jodi a akPhoenix kreye API, HTML5 app ak pi plis, pou plairsin oswa nan yon gwo echel."
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:71
+msgid "Guides & Docs"
+msgstr "Guid & Dok"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:91
+msgid "Source Code"
+msgstr "Kòd Sòs"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:108
+msgid "Changelog"
+msgstr "Jounal Modifikasyon"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:138
+msgid "Discuss on the Elixir Forum"
+msgstr "Diskute sou Forum Elixir la"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:153
+msgid "Join our Discord server"
+msgstr "Kousè no server Discord la"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:169
+msgid "Join us on Slack"
+msgstr "Kousè nou sou Slack la"
+
+#: lib/ledger_test_web/controllers/page_html/home.html.heex:184
+msgid "Deploy your application"
+msgstr "Deploye aplikasyon ou"
