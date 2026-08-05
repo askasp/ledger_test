@@ -3,6 +3,6 @@ defmodule LedgerTestWeb.PageControllerTest do
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")
-    assert html_response(conn, 200) =~ "Board"
+    assert html_response(conn, 200) =~ "Tafel"
   end
 end

@@ -266,6 +266,9 @@ defmodule LedgerTestWeb.TaskLive do
     assigns = Phoenix.Component.assign(assigns, :users, users)
 
     ~H"""
+    <div class="absolute top-4 right-4 z-50">
+      <Layouts.theme_toggle />
+    </div>
     <div id="board-view" class="flex h-screen bg-bg">
       <!-- Left: Board view -->
       <div class={[
@@ -274,9 +277,9 @@ defmodule LedgerTestWeb.TaskLive do
       ]}>
         <div class="flex items-center justify-between px-20 py-4 border-b border-base-border bg-bg">
           <div class="flex items-baseline gap-20">
-            <h1 class="font-600 text-17px text-base-content">Board</h1>
+            <h1 class="font-600 text-17px text-base-content">{gettext("Board")}</h1>
             <span class="mono text-12px text-base-faint">
-              fri 31 jul · by assignee
+              {gettext("fri 31 jul · by assignee")}
             </span>
           </div>
           <div class="flex gap-8">
@@ -314,7 +317,7 @@ defmodule LedgerTestWeb.TaskLive do
               </div>
 
               <div class="text-accent text-10.5px mono font-500 uppercase tracking-wide mb-8">
-                IN PROGRESS
+                {gettext("IN PROGRESS")}
               </div>
               <%= for task <- user.in_progress do %>
                 <button
@@ -345,7 +348,7 @@ defmodule LedgerTestWeb.TaskLive do
 
               <%= if length(user.up_next) > 0 do %>
                 <div class="mono text-10.5px text-base-faint font-500 uppercase tracking-wide mb-8">
-                  UP NEXT · BY DUE
+                  {gettext("UP NEXT · BY DUE")}
                 </div>
                 <div class="flex flex-col gap-4">
                   <%= for task <- user.up_next do %>
@@ -400,12 +403,12 @@ defmodule LedgerTestWeb.TaskLive do
               class="mono text-11px text-base-faint hover:text-base-content transition-colors mr-8"
               phx-click="toggle_mobile_menu"
             >
-              ← back
+              ← {gettext("back")}
             </button>
             <%= if @selected_task do %>
               <span class="text-13.5px font-500 text-base-content">{@selected_task.title}</span>
             <% else %>
-              <span class="text-13.5px font-500 text-base-content">New task</span>
+              <span class="text-13.5px font-500 text-base-content">{gettext("New task")}</span>
             <% end %>
           </div>
           <div class="flex items-center gap-8">
@@ -419,9 +422,9 @@ defmodule LedgerTestWeb.TaskLive do
             <% end %>
             <button class="bg-accent text-accent-fg mono text-11px font-500 px-8 py-4 rounded-3px hover:bg-accent-light transition-colors">
               <%= if @selected_task do %>
-                Save
+                {gettext("Save")}
               <% else %>
-                Create
+                {gettext("Create")}
               <% end %>
             </button>
           </div>
@@ -439,16 +442,15 @@ defmodule LedgerTestWeb.TaskLive do
           <% end %>
           <button class="bg-accent text-accent-fg mono text-11px font-500 px-12 py-5 rounded-3px hover:bg-accent-light transition-colors">
             <%= if @selected_task do %>
-              Save
+              {gettext("Save")}
             <% else %>
-              Create
+              {gettext("Create")}
             <% end %>
           </button>
         </div>
 
         <!-- Editor content -->
-        <div id="editor-content" class="flex-1 overflow-y-auto px-12 pt-0"
-             phx-hook=".EditorToolbar">
+        <div id="editor-content" class="flex-1 overflow-y-auto px-12 pt-0" phx-hook=".EditorToolbar">
           <!-- Formatting toolbar (auto-hide on Obsidian) -->
           <div class="sticky top-0 bg-bg z-10 flex items-center gap-4 mb-20 py-4 opacity-0 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
             <button class="mono text-11px text-base-muted px-3 py-2 rounded-2px hover:bg-surface-raised hover:text-base-content transition-colors">
@@ -473,14 +475,16 @@ defmodule LedgerTestWeb.TaskLive do
 
           <!-- Task title field (no border, looks like Obsidian) -->
           <div class="mb-16">
-            <div class="font-500 text-19px text-base-content min-h-[28px] outline-none bg-transparent border-none"
-                 contenteditable="true"
-                 spellcheck="false"
-                 data-phx-target="title">
+            <div
+              class="font-500 text-19px text-base-content min-h-[28px] outline-none bg-transparent border-none"
+              contenteditable="true"
+              spellcheck="false"
+              data-phx-target="title"
+            >
               <%= if @selected_task do %>
                 {@selected_task.title}
               <% else %>
-                <span class="text-base-faint italic">Untitled</span>
+                <span class="text-base-faint italic">{gettext("Untitled")}</span>
               <% end %>
             </div>
             <div class="flex items-center gap-4 mt-6">
@@ -502,7 +506,7 @@ defmodule LedgerTestWeb.TaskLive do
             <%= if @selected_task && @selected_task.notes && @selected_task.notes != "" do %>
               {@selected_task.notes}
             <% else %>
-              <span class="text-base-faint italic">Start writing with markdown, or use the toolbar...</span>
+              <span class="text-base-faint italic">{gettext("Start writing with markdown, or use the toolbar...")}</span>
             <% end %>
           </div>
         </div>
